@@ -351,9 +351,7 @@ jobs:
           # 只构建外置 LKM，不把 CONFIG_DEVTMPFS 编进 Image
           rm -rf /tmp/dslkm-src /tmp/devtmpfs-build
           git clone --depth=1 --branch devtmpfs-rmx3700             https://github.com/easleyclaymore/droidspaces-lkm.git /tmp/dslkm-src
-          cp -a /tmp/dslkm-src/extra/devtmpfs /tmp/devtmpfs-build
-          cp -a /tmp/dslkm-src/extra/hk /tmp/devtmpfs-build/hk
-          cp -a /tmp/dslkm-src/extra/kallrecon /tmp/devtmpfs-build/kallrecon
+          cp -a /tmp/dslkm-src/extra/devtmpfs_min /tmp/devtmpfs-build
           make -C "$GITHUB_WORKSPACE" O="$GITHUB_WORKSPACE/out"             ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1             M=/tmp/devtmpfs-build KCFLAGS="-fno-stack-protector" modules             2>&1 | tee /tmp/devtmpfs-build.log
           cp /tmp/devtmpfs-build/devtmpfs_lkm.ko "$GITHUB_WORKSPACE/out/devtmpfs_lkm.ko"
           modinfo "$GITHUB_WORKSPACE/out/devtmpfs_lkm.ko" | grep -E '^(name|vermagic):'
